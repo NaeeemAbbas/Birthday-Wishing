@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .envelope {
+      width: 200px;
+      height: 150px;
+      background: #ff8fab;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.5s ease;
+      border-radius: 10px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    }
+
+    .envelope::before, .envelope::after {
+      content: '';
+      position: absolute;
+      border-style: solid;
+      border-width: 75px 100px;
+      border-color: transparent transparent #ff5d8f transparent;
+      top: -75px;
+      left: 0;
+    }
+
+    .card {
+      display: none;
+      width: 280px;
+      background: #fff;
+      padding: 20px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+      border-radius: 12px;
+      animation: popIn 0.6s ease;
+      cursor: pointer;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 24px;
+      color: #ff5d8f;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .cake-container {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .cake {
+      position: relative;
+      width: 180px;
+      margin: 0 auto;
+    }
+
+    .cake-tier {
+      height: 40px;
+      margin: 0 auto;
+      border-radius: 10px;
+      position: relative;
+      box-shadow: inset 0 4px 0 rgba(255,255,255,0.4), 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .tier1 { width: 180px; background: #f78da7; }
+    .tier2 { width: 130px; background: #fcb1d1; top: -10px; }
+    .tier3 { width: 80px; background: #ffd6e0; top: -20px; }
+
+    .candles {
+      display: flex;
+      justify-content: space-between;
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+    }
+
+    .candle {
+      width: 8px;
+      height: 30px;
+      background: #fff;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .candle:nth-child(1) { background: #ff5d8f; }
+    .candle:nth-child(2) { background: #ffb347; }
+    .candle:nth-child(3) { background: #8affc1; }
+
+    .flame {
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(circle, #fff700, #ff5e00);
+      border-radius: 50%;
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: flicker 0.2s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1); opacity: 1; }
+      100% { transform: translateX(-50%) scale(1.3); opacity: 0.8; }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .final-image {
+      display: none;
+      margin-top: 30px;
+      animation: fadeIn 1.5s ease-in-out forwards;
+    }
+
+    .final-image img {
+      width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="center">
+    <div class="envelope" id="envelope"></div>
+
+    <div class="card" id="card">
+      <h2>🎂 Happy Birthday! 🎂</h2>
+      <p>Wishing you smiles, laughter, and love on your special day!</p>
+      <p>Click me to reveal the cake 🎁</p>
+    </div>
+
+    <div class="cake-container" id="cake">
+      <div class="cake">
+        <div class="candles">
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+        </div>
+        <div class="cake-tier tier3"></div>
+        <div class="cake-tier tier2"></div>
+        <div class="cake-tier tier1"></div>
+      </div>
+    </div>
+
+    <div class="final-image" id="finalImage">
+      <img src="imgi_4_7faa72c2f8a500f97f0ade69894edb3b.jpg" alt="Happy Birthday Cake" />
+    </div>
+  </div>
+
+  <audio id="birthdayTune" src="https://cdn.pixabay.com/audio/2022/03/01/audio_caa83713d6.mp3" autoplay loop></audio>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const card = document.getElementById('card');
+    const cake = document.getElementById('cake');
+    const finalImage = document.getElementById('finalImage');
+    const audio = document.getElementById('birthdayTune');
+
+    envelope.addEventListener('click', () => {
+      envelope.style.transform = 'scale(0)';
+      setTimeout(() => {
+        card.style.display = 'block';
+      }, 600);
+    });
+
+    card.addEventListener('click', () => {
+      card.style.display = 'none';
+      cake.style.display = 'block';
+      audio.play();
+      setTimeout(() => {
+        finalImage.style.display = 'block';
+      }, 3000); // show image after 3 seconds
+    });
+  </script>
+</body>
+</html>
